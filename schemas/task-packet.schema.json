@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/task-packet.schema.json",
+  "title": "TaskPacket",
+  "description": "A structured representation of a development task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "title",
+    "raw_user_request",
+    "active_project_root",
+    "goal",
+    "risk_level",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Unique task identifier"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short task title"
+    },
+    "raw_user_request": {
+      "type": "string",
+      "description": "Original natural-language request from user"
+    },
+    "active_project_root": {
+      "type": "string",
+      "description": "Absolute path to active project root"
+    },
+    "goal": {
+      "type": "string",
+      "description": "Primary goal of the task"
+    },
+    "non_goals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What should NOT be done"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Assumptions about the project and task"
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Constraints on implementation"
+    },
+    "affected_areas": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Parts of codebase likely affected"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Risk classification"
+    },
+    "complexity_level": {
+      "type": "string",
+      "enum": ["simple", "medium", "complex", "very_complex"],
+      "description": "Complexity classification"
+    },
+    "architecture_mode": {
+      "type": "boolean",
+      "description": "Is this an architecture/design task?"
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "advisory_only",
+        "assisted_execution",
+        "agentic_with_gates",
+        "autonomous_in_sandbox",
+        "autonomous_with_merge"
+      ],
+      "description": "How much automation to use"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Capabilities needed (e.g., docker, cuda, android-emulator)"
+    },
+    "selected_agents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Agents selected to work on this task"
+    },
+    "selected_node": {
+      "type": "string",
+      "description": "Node where task will execute"
+    },
+    "allowed_tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tools agent is allowed to use"
+    },
+    "approval_gates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Actions requiring approval"
+    },
+    "test_plan": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tests to run (test, lint, build, etc.)"
+    },
+    "fallback_plan": {
+      "type": "string",
+      "description": "What to do if primary approach fails"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "in_progress",
+        "blocked",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "description": "Current task status"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When task was created"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When task was last updated"
+    }
+  }
+}

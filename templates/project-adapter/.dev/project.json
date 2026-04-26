@@ -1,0 +1,28 @@
+{
+  "name": "example-project",
+  "projectTypes": ["web"],
+  "primaryLanguages": ["typescript"],
+  "packageManager": "npm",
+  "defaultBranch": "main",
+  "importantPaths": {
+    "docs": "docs",
+    "src": "src",
+    "tests": "tests",
+    "build": "dist",
+    "config": "config"
+  },
+  "commands": {
+    "install": "npm install",
+    "dev": "npm run dev",
+    "test": "npm test",
+    "lint": "npm run lint",
+    "build": "npm run build",
+    "typecheck": "npm run typecheck",
+    "format": "npm run format"
+  },
+  "riskRules": {
+    "schemaChangesRequireApproval": true,
+    "deployRequiresApproval": true,
+    "secretChangesRequireApproval": true
+  }
+}

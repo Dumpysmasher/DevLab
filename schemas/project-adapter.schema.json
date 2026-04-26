@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/project-adapter.schema.json",
+  "title": "ProjectAdapter",
+  "description": "Project configuration for DevLab (.dev/project.json)",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "projectTypes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Types: web, backend, mobile, cli, etc."
+    },
+    "primaryLanguages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Primary programming languages (typescript, python, etc.)"
+    },
+    "packageManager": {
+      "type": "string",
+      "enum": ["npm", "pnpm", "yarn", "uv", "pip", "cargo", "other"],
+      "description": "Package manager used"
+    },
+    "defaultBranch": {
+      "type": "string",
+      "description": "Default branch (main, master, develop)"
+    },
+    "importantPaths": {
+      "type": "object",
+      "description": "Important directory paths",
+      "properties": {
+        "docs": { "type": "string" },
+        "src": { "type": "string" },
+        "tests": { "type": "string" },
+        "build": { "type": "string" },
+        "config": { "type": "string" }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "description": "Available commands",
+      "properties": {
+        "install": { "type": "string" },
+        "dev": { "type": "string" },
+        "test": { "type": "string" },
+        "lint": { "type": "string" },
+        "build": { "type": "string" },
+        "typecheck": { "type": "string" },
+        "format": { "type": "string" }
+      }
+    },
+    "riskRules": {
+      "type": "object",
+      "description": "What actions require approval",
+      "properties": {
+        "schemaChangesRequireApproval": { "type": "boolean" },
+        "deployRequiresApproval": { "type": "boolean" },
+        "secretChangesRequireApproval": { "type": "boolean" }
+      }
+    }
+  }
+}

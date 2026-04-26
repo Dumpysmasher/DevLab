@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/node-profile.schema.json",
+  "title": "NodeProfile",
+  "description": "Profile of a node (machine/runtime)",
+  "type": "object",
+  "required": [
+    "node_id",
+    "display_name",
+    "capabilities"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "description": "Unique node identifier"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Human-readable name"
+    },
+    "os": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Operating systems (windows, linux, macos, wsl2-linux)"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Capabilities (git, shell, docker, cuda, gpu, node, python, etc.)"
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known limitations or constraints"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "available",
+        "offline",
+        "busy",
+        "degraded",
+        "unauthenticated",
+        "missing-tools",
+        "unknown"
+      ],
+      "description": "Current node state"
+    },
+    "last_health_check": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last health check timestamp"
+    }
+  }
+}

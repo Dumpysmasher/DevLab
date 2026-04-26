@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/runner-result.schema.json",
+  "title": "RunnerResult",
+  "description": "Result returned by a runner after executing a task",
+  "type": "object",
+  "required": [
+    "runner_id",
+    "status",
+    "summary"
+  ],
+  "properties": {
+    "runner_id": {
+      "type": "string",
+      "description": "Identifier for the runner (e.g., manual-handoff-v0.1, codex-v1)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "partial_success",
+        "failed",
+        "blocked_needs_approval",
+        "blocked_missing_capability",
+        "blocked_rate_limited",
+        "blocked_auth_failed",
+        "cancelled"
+      ],
+      "description": "Task execution status"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable summary of work done"
+    },
+    "files_changed": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of files modified"
+    },
+    "commands_run": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Commands executed"
+    },
+    "tests_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "command": { "type": "string" },
+          "status": { "type": "string", "enum": ["passed", "failed"] },
+          "output": { "type": "string" }
+        }
+      },
+      "description": "Test results"
+    },
+    "approvals_requested": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Approvals needed before proceeding"
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Errors encountered"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence score (0-1) in result quality"
+    },
+    "follow_up_recommendations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Suggested next steps or improvements"
+    },
+    "raw_log_path": {
+      "type": "string",
+      "description": "Optional path to full raw execution log"
+    }
+  }
+}

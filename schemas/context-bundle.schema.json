@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/context-bundle.schema.json",
+  "title": "ContextBundle",
+  "description": "Packaged context passed to a runner",
+  "type": "object",
+  "required": [
+    "context_bundle_id",
+    "task_id",
+    "active_project_root",
+    "created_at"
+  ],
+  "properties": {
+    "context_bundle_id": {
+      "type": "string",
+      "description": "Unique bundle identifier"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Associated task ID"
+    },
+    "active_project_root": {
+      "type": "string",
+      "description": "Project root path"
+    },
+    "project_summary": {
+      "type": "string",
+      "description": "Brief summary of project"
+    },
+    "relevant_files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Important files/directories (tree summary)"
+    },
+    "relevant_docs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Architecture docs, README, etc."
+    },
+    "commands": {
+      "type": "object",
+      "description": "Available commands (from .dev/commands.md or project.json)",
+      "properties": {
+        "install": { "type": "string" },
+        "dev": { "type": "string" },
+        "test": { "type": "string" },
+        "lint": { "type": "string" },
+        "build": { "type": "string" }
+      }
+    },
+    "current_errors_or_logs": {
+      "type": "string",
+      "description": "Current errors or relevant logs"
+    },
+    "architecture_notes": {
+      "type": "string",
+      "description": "Architecture and design notes"
+    },
+    "known_pitfalls": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known issues or gotchas"
+    },
+    "git_status": {
+      "type": "string",
+      "description": "Current git branch and status"
+    },
+    "git_diff": {
+      "type": "string",
+      "description": "Git diff since main (summarized if large)"
+    },
+    "recent_related_execution_records": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Previous related task records"
+    },
+    "redactions_applied": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "pattern": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      },
+      "description": "Files/patterns that were redacted and why"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When bundle was created"
+    }
+  }
+}
