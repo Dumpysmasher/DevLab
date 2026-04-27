@@ -39,7 +39,7 @@
     },
     "commands": {
       "type": "object",
-      "description": "Available commands (from .dev/commands.md or project.json)",
+      "description": "Executable commands (source of truth: .dev/project.json; .dev/commands.md is explanatory)",
       "properties": {
         "install": { "type": "string" },
         "dev": { "type": "string" },

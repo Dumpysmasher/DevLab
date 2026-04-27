@@ -52,7 +52,7 @@ devlab/
       redaction.ts
 
 
-      7. Implement the first runner as manual handoff
+7. Implement the first runner as manual handoff
 
 This is the correct first runner.
 

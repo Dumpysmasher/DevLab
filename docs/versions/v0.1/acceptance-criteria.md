@@ -55,7 +55,7 @@ v0.1 is acceptable when:
   - Records output
   
 - [ ] Checks run
-  - If .dev/commands.json lists test/lint/build, they can be run
+  - If `.dev/project.json` lists test/lint/build/typecheck, they can be run
   - Pass/fail status captured
   - Results shown to user
   

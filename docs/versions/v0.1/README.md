@@ -44,7 +44,7 @@ DevLab:
 - **No smart routing** — deterministic rules (low-risk=one-shot, high-risk=interactive)
 - **No local manager** — rules are simple enough
 - **Isolated worktrees** — every task gets a branch/worktree
-- **Basic checks** — if .dev/commands.json lists tests/lint/build, run them
+- **Basic checks** — if `.dev/project.json` defines test/lint/build/typecheck commands, run them
 - **Recorded** — execution records saved to ~/.devlab/tasks/
 - **No secrets** — redact .env, keys, credentials before passing to runner
 - **No multi-agent** — only one runner at a time

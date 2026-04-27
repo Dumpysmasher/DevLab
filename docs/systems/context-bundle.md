@@ -28,7 +28,7 @@ Instead of asking the runner to fetch this itself, DevLab packages it once and p
   "project_summary": "...",
   "relevant_files": [ /* tree of important files */ ],
   "relevant_docs": [ /* architecture docs, readmes */ ],
-  "commands": { /* .dev/commands.md parsed */ },
+  "commands": { /* executable commands from .dev/project.json */ },
   "current_errors_or_logs": "...",
   "architecture_notes": "...",
   "known_pitfalls": "...",
@@ -44,8 +44,8 @@ Instead of asking the runner to fetch this itself, DevLab packages it once and p
 Context bundle is assembled from:
 
 - **AGENTS.md** — Project overview, hard rules, architecture docs to read first
-- **.dev/project.json** — Project metadata, commands, risk rules
-- **.dev/commands.md** — Human/agent-readable command guide
+- **.dev/project.json** — Project metadata, executable commands, risk rules (source of truth)
+- **.dev/commands.md** — Human/agent-readable command guide (examples/caveats)
 - **.dev/agent-overrides.md** — Project-specific agent behavior notes
 - **Architecture docs** — README files, design docs, architecture decision records
 - **Relevant README files** — Project summary, setup, how to contribute

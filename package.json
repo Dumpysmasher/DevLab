@@ -1,0 +1,26 @@
+{
+  "name": "devlab",
+  "version": "0.1.0",
+  "description": "A personal agentic software development environment.",
+  "type": "module",
+  "bin": {
+    "devlab": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli/index.ts",
+    "doctor": "tsx src/cli/index.ts doctor",
+    "task": "tsx src/cli/index.ts task",
+    "status": "tsx src/cli/index.ts status",
+    "test": "tsx --test src/**/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

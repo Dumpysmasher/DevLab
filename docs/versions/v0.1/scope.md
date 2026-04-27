@@ -54,7 +54,7 @@
 
 ### Quality Gates
 
-- [ ] If .dev/commands.json lists test/lint/build/typecheck, offer to run them
+- [ ] If `.dev/project.json` lists test/lint/build/typecheck, offer to run them
 - [ ] Run checks if user agrees or if configured as default
 - [ ] Report pass/fail for each check
 
