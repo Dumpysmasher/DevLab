@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devlab.dev/schemas/resource-config.schema.json",
+  "title": "ResourceConfig",
+  "description": "Global DevLab v0.3 resource graph stored outside project repositories.",
+  "type": "object",
+  "required": [
+    "version",
+    "nodes",
+    "models",
+    "modelRuntimes",
+    "harnesses",
+    "providerServices",
+    "agents"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "0.3"
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "node-profile.schema.json" }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "displayName", "capabilities"],
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "family": { "type": "string" },
+          "capabilities": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "modelRuntimes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "displayName", "modelId", "runtimeType", "capabilities", "costTier", "marginalCost", "allowedRiskLevels"],
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "modelId": { "type": "string" },
+          "runtimeType": { "type": "string" },
+          "hostingNodeId": { "type": "string" },
+          "capabilities": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "costTier": { "type": "string" },
+          "marginalCost": { "type": "string" },
+          "allowedRiskLevels": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "harnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "displayName", "mode", "toolControlLevel", "editBehavior", "approvalIntegration", "sandboxing"],
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "mode": { "type": "string" },
+          "toolControlLevel": { "type": "string" },
+          "editBehavior": { "type": "string" },
+          "approvalIntegration": { "type": "boolean" },
+          "sandboxing": { "type": "string" }
+        }
+      }
+    },
+    "providerServices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "displayName", "provider", "serviceType", "costTier", "controllability"],
+        "properties": {
+          "id": { "type": "string" },
+          "displayName": { "type": "string" },
+          "provider": { "type": "string" },
+          "serviceType": { "type": "string" },
+          "costTier": { "type": "string" },
+          "controllability": { "type": "string" }
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": { "$ref": "agent-profile.schema.json" }
+    }
+  }
+}

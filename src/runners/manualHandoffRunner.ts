@@ -14,12 +14,14 @@ export interface ManualRunnerOutput {
 export function buildManualHandoffPrompt(args: {
   taskPacket: TaskPacket;
   contextBundle: ContextBundle;
-  session: Pick<TaskSession, "branch_name" | "worktree_path" | "task_dir">;
+  session: Pick<TaskSession, "branch_name" | "worktree_path" | "task_dir" | "selected_agent_id" | "selected_execution_node_id">;
 }): string {
   const { taskPacket, contextBundle, session } = args;
   const commandList = Object.entries(contextBundle.commands ?? {})
     .map(([name, command]) => `- ${name}: \`${command}\``)
     .join("\n");
+  const selectedAgent = taskPacket.selected_agent_details?.[0];
+  const selectedAvailability = taskPacket.agent_availability?.find((entry) => entry.agent_id === selectedAgent?.agent_id);
 
   return `# DevLab Manual Handoff
 
@@ -32,6 +34,12 @@ Task directory:
 Branch:
 \`${session.branch_name}\`
 
+Selected agent:
+\`${session.selected_agent_id ?? selectedAgent?.agent_id ?? "manual-handoff"}\`
+
+Selected execution node:
+\`${session.selected_execution_node_id ?? taskPacket.selected_execution_node}\`
+
 ## Task
 
 ${taskPacket.goal}
@@ -39,6 +47,12 @@ ${taskPacket.goal}
 ## Constraints
 
 ${(taskPacket.constraints ?? []).map((line) => `- ${line}`).join("\n")}
+
+## Routing
+
+- Selection: ${selectedAgent?.reason ?? "No routing reason recorded."}
+- Availability: ${selectedAvailability?.summary ?? "No agent availability record found."}
+- Validator: ${taskPacket.validator_result.status}
 
 ## Project Summary
 
@@ -70,6 +84,7 @@ Return either:
 
 1. A JSON object with:
    - runner_id
+   - agent_id
    - status
    - summary
    - files_changed
@@ -156,7 +171,7 @@ export function parseManualRunnerResult(
     .find(Boolean) ?? "Manual runner completed without a structured summary.";
 
   return {
-    runner_id: "manual-handoff-v0.1",
+    runner_id: "manual-handoff-v0.2",
     status: normalizeRunnerStatus(fallbackStatus),
     summary,
     commands_run: [],
@@ -192,7 +207,8 @@ function normalizeRunnerResult(json: Record<string, unknown>, fallbackStatus: Ru
     : normalizeRunnerStatus(fallbackStatus);
 
   return {
-    runner_id: typeof json.runner_id === "string" ? json.runner_id : "manual-handoff-v0.1",
+    runner_id: typeof json.runner_id === "string" ? json.runner_id : "manual-handoff-v0.2",
+    agent_id: typeof json.agent_id === "string" ? json.agent_id : undefined,
     status,
     summary: typeof json.summary === "string" ? json.summary : "Manual runner returned structured output without a summary.",
     files_changed: toStringArray(json.files_changed),

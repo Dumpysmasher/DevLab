@@ -2,93 +2,84 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://devlab.dev/schemas/agent-profile.schema.json",
   "title": "AgentProfile",
-  "description": "Profile of an AI agent in the registry",
+  "description": "Configured routed worker in the DevLab v0.3 resource graph.",
   "type": "object",
   "required": [
-    "agent_id",
-    "display_name"
+    "id",
+    "displayName",
+    "provider",
+    "capabilities",
+    "costTier",
+    "riskAllowance",
+    "controllability",
+    "dependencies"
   ],
   "properties": {
-    "agent_id": {
-      "type": "string",
-      "description": "Unique agent identifier"
+    "id": {
+      "type": "string"
     },
-    "display_name": {
-      "type": "string",
-      "description": "Display name (Codex, Claude Code, Copilot, etc.)"
+    "displayName": {
+      "type": "string"
     },
     "provider": {
-      "type": "string",
-      "description": "Provider (OpenAI, Anthropic, GitHub, Google, etc.)"
-    },
-    "available_modes": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Modes (completion, edit, chat, etc.)"
+      "type": "string"
     },
     "capabilities": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Capabilities (code_generation, debugging, review, etc.)"
+      "items": { "type": "string" }
     },
-    "cost_tier": {
-      "type": "string",
-      "enum": ["local", "free", "cheap", "medium", "expensive"],
-      "description": "Cost tier"
-    },
-    "marginal_cost": {
-      "type": "string",
-      "description": "Cost model (per_token, per_minute, flat, none)"
-    },
-    "rate_limit_pressure": {
-      "type": "string",
-      "enum": ["low", "medium", "high", "exhausted", "unknown"],
-      "description": "Current rate limit pressure"
-    },
-    "context_strength": {
-      "type": "string",
-      "enum": ["low", "medium", "high", "very_high"],
-      "description": "How well it handles large context"
-    },
-    "reasoning_strength": {
-      "type": "string",
-      "enum": ["low", "medium", "high", "very_high"],
-      "description": "Reasoning capability"
-    },
-    "implementation_strength": {
-      "type": "string",
-      "enum": ["low", "medium", "high", "very_high"],
-      "description": "Code implementation capability"
-    },
-    "review_strength": {
-      "type": "string",
-      "enum": ["low", "medium", "high", "very_high"],
-      "description": "Code review capability"
-    },
-    "preferred_use_cases": {
+    "roleFit": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Best use cases for this agent"
+      "items": { "type": "string" }
     },
-    "avoid_use_cases": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Use cases to avoid"
-    },
-    "allowed_risk_levels": {
-      "type": "array",
-      "items": { "type": "string", "enum": ["low", "medium", "high"] },
-      "description": "Risk levels this agent can handle"
-    },
-    "automation_controllability": {
+    "costTier": {
       "type": "string",
-      "enum": ["low", "medium", "high"],
-      "description": "How easily DevLab can automate this agent"
+      "enum": ["local", "free", "low", "medium", "high", "expensive"]
     },
-    "current_availability": {
+    "riskAllowance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["low", "medium", "high", "critical"]
+      }
+    },
+    "controllability": {
       "type": "string",
-      "enum": ["available", "offline", "rate_limited", "unknown"],
-      "description": "Current availability"
+      "enum": ["manual", "limited", "high"]
+    },
+    "preferredExecutionNodeId": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "object",
+      "required": ["harnessId"],
+      "properties": {
+        "agentNodeId": { "type": "string" },
+        "localSurfaceNodeId": { "type": "string" },
+        "executionNodeIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "modelId": { "type": "string" },
+        "modelRuntimeId": { "type": "string" },
+        "harnessId": { "type": "string" },
+        "providerServiceId": { "type": "string" },
+        "manualSurface": { "type": "boolean" }
+      }
+    },
+    "availabilityCheck": {
+      "type": "object",
+      "properties": {
+        "program": { "type": "string" },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
     }
   }
 }

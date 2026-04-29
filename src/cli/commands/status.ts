@@ -14,6 +14,12 @@ export function runStatusCommand(args: string[]): void {
   console.log(`Task: ${taskId}`);
   console.log(`Title: ${session.title}`);
   console.log(`Worktree: ${session.worktree_path}`);
+  if (session.selected_agent_id) {
+    console.log(`Selected agent: ${session.selected_agent_id}`);
+  }
+  if (session.selected_execution_node_id) {
+    console.log(`Selected execution node: ${session.selected_execution_node_id}`);
+  }
   console.log(`Prompt: ${session.prompt_path}`);
   console.log(`Result file: ${session.result_template_path}`);
 
@@ -23,6 +29,12 @@ export function runStatusCommand(args: string[]): void {
   }
 
   console.log(`Status: ${record.final_status}`);
+  if (record.routing_proposal?.reason) {
+    console.log(`Routing: ${record.routing_proposal.reason}`);
+  }
+  if (record.validator_result) {
+    console.log(`Validator: ${record.validator_result.status}`);
+  }
   console.log(`Files changed: ${record.files_changed?.length ?? 0}`);
   if (record.quality_gates?.length) {
     console.log("Checks:");

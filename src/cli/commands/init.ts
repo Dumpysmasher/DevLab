@@ -50,6 +50,14 @@ Project-specific guidance for DevLab and other runners.
       content: `# Agent Overrides
 
 Add project-specific runner constraints here.
+
+Environment resources and agent definitions now live in:
+\`~/.devlab/config/resources.local.json\`
+
+Use:
+- \`devlab resources add\`
+- \`devlab resources list\`
+- \`devlab doctor\`
 `,
     },
   ];

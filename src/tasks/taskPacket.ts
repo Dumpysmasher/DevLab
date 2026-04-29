@@ -1,4 +1,15 @@
-import type { ProjectAdapter, TaskPacket, ComplexityLevel, RiskLevel } from "../core/types.js";
+import type {
+  AgentAvailability,
+  AgentSelection,
+  ComplexityLevel,
+  DependencyStatusSnapshot,
+  ProjectAdapter,
+  RiskLevel,
+  RoutingProposal,
+  TaskPacket,
+  TypedFallbackEntry,
+  ValidatorResult,
+} from "../core/types.js";
 
 export function createTaskId(now = new Date()): string {
   const iso = now.toISOString().replace(/[-:TZ.]/g, "");
@@ -23,6 +34,12 @@ export function createTaskPacket(
   request: string,
   projectRoot: string,
   adapter: ProjectAdapter,
+  agentSelection: AgentSelection,
+  availability: AgentAvailability[],
+  routingSummary: string,
+  routingProposal: RoutingProposal,
+  validatorResult: ValidatorResult,
+  dependencyStatusSnapshot: DependencyStatusSnapshot,
   taskId = createTaskId(),
 ): TaskPacket {
   const createdAt = new Date().toISOString();
@@ -50,12 +67,26 @@ export function createTaskPacket(
     architecture_mode: false,
     execution_mode: "assisted_execution",
     required_capabilities: [],
-    selected_agents: ["manual-handoff"],
-    selected_node: "local",
-    allowed_tools: ["shell", "git", "filesystem"],
+    selected_agent: routingProposal.selectedAgent,
+    selected_execution_node: routingProposal.selectedExecutionNode,
+    selected_model_runtime: routingProposal.selectedModelRuntime,
+    selected_model: routingProposal.selectedModel,
+    selected_harness: routingProposal.selectedHarness,
+    selected_provider_service: routingProposal.selectedProviderService,
+    selected_agent_details: [agentSelection],
+    agent_availability: availability,
+    routing_summary: routingSummary,
+    routing_proposal: {
+      ...routingProposal,
+      taskId,
+    },
+    validator_result: validatorResult,
+    assigned_roles: routingProposal.assignedRoles,
+    allowed_tools: routingProposal.allowedTools,
     approval_gates: buildApprovalGates(adapter),
     test_plan: testPlan,
-    fallback_plan: "If the runner cannot complete the task, return a partial result with blockers and recommended next steps.",
+    fallback_plan: appendManualFallback(routingProposal.fallbackPlan),
+    dependency_status_snapshot: dependencyStatusSnapshot,
     status: "created",
     created_at: createdAt,
   };
@@ -79,7 +110,7 @@ function summarizeTitle(request: string): string {
   return cleaned.length > 72 ? `${cleaned.slice(0, 69)}...` : cleaned;
 }
 
-function classifyRisk(request: string): RiskLevel {
+export function classifyRisk(request: string): RiskLevel {
   const lower = request.toLowerCase();
   if (/(deploy|production|migration|schema|database|secret|auth)/.test(lower)) {
     return "high";
@@ -90,7 +121,7 @@ function classifyRisk(request: string): RiskLevel {
   return "low";
 }
 
-function classifyComplexity(request: string): ComplexityLevel {
+export function classifyComplexity(request: string): ComplexityLevel {
   const wordCount = request.trim().split(/\s+/).length;
   if (wordCount > 25) {
     return "complex";
@@ -116,4 +147,17 @@ function buildApprovalGates(adapter: ProjectAdapter): string[] {
   }
 
   return approvals;
+}
+
+function appendManualFallback(fallbacks: TypedFallbackEntry[]): TypedFallbackEntry[] {
+  const manualFallback: TypedFallbackEntry = {
+    targetType: "manualPath",
+    targetId: "manual-handoff",
+    reason: "Return a partial manual result with blockers and next steps if no automated route succeeds.",
+    allowedForRiskLevels: ["low", "medium", "high", "critical"],
+    degradedMode: true,
+    requiresApproval: false,
+  };
+
+  return [...fallbacks, manualFallback];
 }

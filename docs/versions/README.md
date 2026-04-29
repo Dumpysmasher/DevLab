@@ -17,6 +17,7 @@ Version docs are **less stable** than northstar/systems docs and are tied to spe
 
 - **v0.1** — CLI foundation, task packets, worktree isolation, manual handoff runner
 - **v0.2** — Agent registry, cost-aware routing, health checks (placeholder)
+- **v0.3** — Declared environment validation, policy-checked routing, fallback handling
 
 ## Reading Order
 
@@ -40,6 +41,17 @@ Version docs are **less stable** than northstar/systems docs and are tied to spe
 - `v0.2/README.md` — v0.2 placeholder
 - `v0.2/scope.md` — likely in scope (provisional)
 - `v0.2/deferred.md` — still deferred
+
+### v0.3
+
+- `v0.3/README.md` — v0.3 overview and reading order
+- `v0.3/scope.md` — product boundary and locked design principles
+- `v0.3/resources-and-doctor.md` — resource model, CLI, discovery, and validation
+- `v0.3/routing-and-guardrails.md` — routing proposals, validator behavior, and fallback
+- `v0.3/execution-records-and-state.md` — persistence, records, and security rules
+- `v0.3/testing-and-acceptance.md` — testing requirements and completion criteria
+- `v0.3/deferred.md` — out-of-scope and future work
+- `v0.3/aggregate.md` — original combined draft kept intact
 
 ## Version Philosophy
 

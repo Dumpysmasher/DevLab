@@ -1,52 +1,70 @@
-# v0.2 Scope (Provisional)
+# v0.2 Scope: Agent Registry and Basic Routing
 
-**Note**: v0.2 scope is provisional. It will be clarified after v0.1 is used in practice.
+## Goal
 
-## Likely In Scope
+v0.2 makes DevLab aware of multiple agents and able to choose among them intentionally. DevLab should know what agents are configured, what they cost, whether they are available, what they are good at, and whether they can be automated or require manual handoff.
+
+## In Scope
 
 ### Agent System
 
-- [ ] Agent registry (structured profiles for Codex, Claude Code, Copilot, etc.)
-- [ ] Agent availability checks (before task: is agent reachable?)
-- [ ] Rate-limit/manual override state (can track if agent hit quota)
-- [ ] Agent cost tiers in registry
+- [ ] Add `.dev/agents.json`
+- [ ] Add agent profile schema
+- [ ] Scaffold default agents during `devlab init`
+- [ ] Support Codex, Claude Code, Copilot, and local/manual agents as registry entries
+- [ ] Support multiple accounts or instances for the same provider
+- [ ] Track cost tier, capabilities, allowed risk levels, and automation controllability
+- [ ] Track manual availability/rate-limit state
 
-### Routing and Local Manager
+### Routing
 
-- [ ] Lightweight local manager (very simple; may not need ML)
-- [ ] Deterministic + heuristic-based agent selection
-- [ ] Basic health checks before routing
-- [ ] Manual override support (force agent, mark unavailable, etc.)
+- [ ] Add deterministic router
+- [ ] Select cheapest sufficiently capable available agent
+- [ ] Route based on required capabilities, risk, cost tier, availability, and user preference
+- [ ] Support `--agent <id>` manual override
+- [ ] Fail clearly on invalid agent override
+- [ ] Record routing decision and reason
+
+### Health / Status
+
+- [ ] Add basic agent status checks
+- [ ] Detect configured/enabled/disabled state
+- [ ] Detect obvious CLI/path availability where possible
+- [ ] Allow user to mark agent unavailable or rate-limited
+- [ ] Surface agent status in `devlab doctor` or `devlab agents status`
 
 ### Runners
 
-- [ ] Improved manual handoff runner (better templates)
-- [ ] Possibly one more automated runner (if stable interface found)
-- [ ] Runner result validation
+- [ ] Improve manual handoff templates
+- [ ] Associate handoff prompts/results with selected agent
+- [ ] Add basic runner result validation
+- [ ] Optionally add one more automated runner if a stable interface exists
 
 ### Project Adapter
 
-- [ ] Richer AGENTS.md templates
-- [ ] Better .dev/commands.md guidance
-- [ ] Optional .dev/approval-rules.json for complex approval logic
+- [ ] Improve default `AGENTS.md`
+- [ ] Improve `.dev/commands.md`
+- [ ] Keep project adapter lightweight
+- [ ] Defer complex approval rules engine
 
 ### Execution Records
 
-- [ ] Better browsing/search of past tasks
-- [ ] Task summary comparison
-- [ ] Trend analysis (which tasks fail most often?)
+- [ ] Persist selected agent
+- [ ] Persist routing reason
+- [ ] Persist manual override state
+- [ ] Persist availability/degraded-mode/fallback notes
+- [ ] Add basic task record browsing/show commands if not already good enough
 
-## Still Deferred
+## Deferred
 
-- Cloud nodes
+- AI-based local manager
+- Guardrail validator
+- Full fallback routing
+- Node profiles
+- SSH/cloud nodes
 - Full multi-agent orchestration
-- Production automation (no auto-deploy yet)
-- Web UI (CLI only in v0.1/v0.2)
+- Production automation
+- Web UI
 - Monorepo support
-- Full local manager with AI-based routing
-
-See [deferred.md](deferred.md) for full list.
-
-## Timing
-
-v0.2 will start planning after v0.1 is released and initial usage patterns are understood.
+- Trend analytics over task history
+- Complex approval rules engine

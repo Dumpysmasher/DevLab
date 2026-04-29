@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://devlab.dev/schemas/execution-record.schema.json",
   "title": "ExecutionRecord",
-  "description": "Record of a task execution",
+  "description": "Recorded execution outcome for a DevLab v0.3 task.",
   "type": "object",
   "required": [
     "task_id",
@@ -11,116 +11,66 @@
     "final_status"
   ],
   "properties": {
-    "task_id": {
+    "task_id": { "type": "string" },
+    "task_summary": { "type": "string" },
+    "start_time": { "type": "string", "format": "date-time" },
+    "end_time": { "type": "string", "format": "date-time" },
+    "active_project": { "type": "string" },
+    "branch": { "type": "string" },
+    "worktree_path": { "type": "string" },
+    "selected_execution_node": { "type": "string" },
+    "selected_agent": { "type": "string" },
+    "selected_model_runtime": { "type": "string" },
+    "selected_model": { "type": "string" },
+    "selected_harness": { "type": "string" },
+    "selected_provider_service": { "type": "string" },
+    "routing_manager_backend": {
       "type": "string",
-      "description": "Task identifier"
+      "enum": ["deterministic"]
     },
-    "task_summary": {
-      "type": "string",
-      "description": "Short summary of the task"
+    "routing_proposal": {
+      "type": "object"
     },
-    "start_time": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When execution started"
+    "validator_result": {
+      "type": "object"
     },
-    "end_time": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When execution ended"
-    },
-    "active_project": {
-      "type": "string",
-      "description": "Project path"
-    },
-    "branch": {
-      "type": "string",
-      "description": "Git branch name"
-    },
-    "worktree_path": {
-      "type": "string",
-      "description": "Worktree path"
-    },
-    "selected_node": {
-      "type": "string",
-      "description": "Node where execution happened"
-    },
-    "agent_assignments": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Agents assigned to this task"
-    },
-    "tools_used": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Tools that were used"
-    },
-    "files_changed": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Files modified"
-    },
-    "commands_run": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Commands executed"
-    },
-    "tests_run": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "command": { "type": "string" },
-          "status": { "type": "string" },
-          "output_summary": { "type": "string" }
-        }
-      },
-      "description": "Tests run and results"
-    },
-    "approvals_requested": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Approvals that were requested"
-    },
-    "approvals_granted": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Approvals that were granted"
+    "dependency_status_snapshot": {
+      "type": "object"
     },
     "fallbacks_used": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Fallback strategies used"
+      "items": {
+        "type": "object"
+      }
     },
-    "failures_encountered": {
+    "degraded_mode_used": {
+      "type": "boolean"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": ["not-required", "required", "granted", "denied"]
+    },
+    "tools_used": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Failures encountered"
+      "items": { "type": "string" }
+    },
+    "files_changed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "commands_run": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     },
     "final_status": {
       "type": "string",
-      "enum": [
-        "success",
-        "success_with_warnings",
-        "partial_success",
-        "blocked",
-        "failed",
-        "cancelled"
-      ],
-      "description": "Final task status"
-    },
-    "summary_of_changes": {
-      "type": "string",
-      "description": "Summary of what changed"
-    },
-    "known_risks": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Known risks or concerns"
-    },
-    "follow_up_notes": {
-      "type": "string",
-      "description": "Notes for follow-up"
+      "enum": ["success", "success_with_warnings", "partial_success", "blocked", "failed", "cancelled"]
     }
   }
 }

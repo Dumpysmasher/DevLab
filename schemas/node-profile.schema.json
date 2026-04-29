@@ -2,54 +2,74 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://devlab.dev/schemas/node-profile.schema.json",
   "title": "NodeProfile",
-  "description": "Profile of a node (machine/runtime)",
+  "description": "Concrete execution or resource environment DevLab can meaningfully validate.",
   "type": "object",
   "required": [
-    "node_id",
-    "display_name",
+    "id",
+    "displayName",
+    "accessMode",
+    "resourceRoles",
     "capabilities"
   ],
   "properties": {
-    "node_id": {
-      "type": "string",
-      "description": "Unique node identifier"
+    "id": {
+      "type": "string"
     },
-    "display_name": {
+    "displayName": {
+      "type": "string"
+    },
+    "accessMode": {
       "type": "string",
-      "description": "Human-readable name"
+      "enum": ["local", "ssh", "http-only", "manual", "saas-local-surface", "unknown"]
+    },
+    "resourceRoles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["execution", "model-host", "agent-surface", "coordination", "network-gateway", "storage", "manual"]
+      }
     },
     "os": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Operating systems (windows, linux, macos, wsl2-linux)"
+      "items": { "type": "string" }
+    },
+    "connection": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["local", "ssh", "http", "manual", "unknown"]
+        },
+        "host": { "type": "string" },
+        "user": { "type": "string" },
+        "baseUrl": { "type": "string" }
+      }
     },
     "capabilities": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Capabilities (git, shell, docker, cuda, gpu, node, python, etc.)"
+      "items": { "type": "string" }
     },
     "limitations": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Known limitations or constraints"
+      "items": { "type": "string" }
     },
-    "state": {
-      "type": "string",
-      "enum": [
-        "available",
-        "offline",
-        "busy",
-        "degraded",
-        "unauthenticated",
-        "missing-tools",
-        "unknown"
-      ],
-      "description": "Current node state"
+    "workspaceProfiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "repoRoot": { "type": "string" },
+          "worktreeRoot": { "type": "string" },
+          "projectName": { "type": "string" },
+          "gitAvailable": { "type": "boolean" },
+          "writable": { "type": "boolean" }
+        }
+      }
     },
-    "last_health_check": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Last health check timestamp"
+    "alwaysOn": {
+      "type": "boolean"
     }
   }
 }

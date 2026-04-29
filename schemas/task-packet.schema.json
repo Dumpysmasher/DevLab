@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://devlab.dev/schemas/task-packet.schema.json",
   "title": "TaskPacket",
-  "description": "A structured representation of a development task",
+  "description": "Structured development task packet for DevLab v0.3.",
   "type": "object",
   "required": [
     "task_id",
@@ -11,129 +11,143 @@
     "active_project_root",
     "goal",
     "risk_level",
+    "complexity_level",
+    "execution_mode",
+    "selected_agent",
+    "selected_execution_node",
+    "routing_proposal",
+    "validator_result",
+    "assigned_roles",
+    "allowed_tools",
+    "fallback_plan",
+    "dependency_status_snapshot",
     "status",
     "created_at"
   ],
   "properties": {
-    "task_id": {
-      "type": "string",
-      "description": "Unique task identifier"
-    },
-    "title": {
-      "type": "string",
-      "description": "Short task title"
-    },
-    "raw_user_request": {
-      "type": "string",
-      "description": "Original natural-language request from user"
-    },
-    "active_project_root": {
-      "type": "string",
-      "description": "Absolute path to active project root"
-    },
-    "goal": {
-      "type": "string",
-      "description": "Primary goal of the task"
-    },
-    "non_goals": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "What should NOT be done"
-    },
-    "assumptions": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Assumptions about the project and task"
-    },
-    "constraints": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Constraints on implementation"
-    },
-    "affected_areas": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Parts of codebase likely affected"
-    },
+    "task_id": { "type": "string" },
+    "title": { "type": "string" },
+    "raw_user_request": { "type": "string" },
+    "active_project_root": { "type": "string" },
+    "goal": { "type": "string" },
     "risk_level": {
       "type": "string",
-      "enum": ["low", "medium", "high", "critical"],
-      "description": "Risk classification"
+      "enum": ["low", "medium", "high", "critical"]
     },
     "complexity_level": {
       "type": "string",
-      "enum": ["simple", "medium", "complex", "very_complex"],
-      "description": "Complexity classification"
-    },
-    "architecture_mode": {
-      "type": "boolean",
-      "description": "Is this an architecture/design task?"
+      "enum": ["simple", "medium", "complex", "very_complex"]
     },
     "execution_mode": {
       "type": "string",
-      "enum": [
-        "advisory_only",
-        "assisted_execution",
-        "agentic_with_gates",
-        "autonomous_in_sandbox",
-        "autonomous_with_merge"
-      ],
-      "description": "How much automation to use"
+      "enum": ["assisted_execution"]
     },
-    "required_capabilities": {
+    "selected_agent": { "type": "string" },
+    "selected_execution_node": { "type": "string" },
+    "selected_model_runtime": { "type": "string" },
+    "selected_model": { "type": "string" },
+    "selected_harness": { "type": "string" },
+    "selected_provider_service": { "type": "string" },
+    "routing_proposal": {
+      "type": "object",
+      "required": ["selectedAgent", "selectedExecutionNode", "assignedRoles", "allowedTools", "fallbackPlan", "reason"],
+      "properties": {
+        "selectedAgent": { "type": "string" },
+        "selectedExecutionNode": { "type": "string" },
+        "assignedRoles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role", "agentId"],
+            "properties": {
+              "role": { "type": "string" },
+              "agentId": { "type": "string" }
+            }
+          }
+        },
+        "allowedTools": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "fallbackPlan": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["targetType", "targetId", "reason", "allowedForRiskLevels", "degradedMode", "requiresApproval"],
+            "properties": {
+              "targetType": { "type": "string" },
+              "targetId": { "type": "string" },
+              "reason": { "type": "string" },
+              "allowedForRiskLevels": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "degradedMode": { "type": "boolean" },
+              "requiresApproval": { "type": "boolean" }
+            }
+          }
+        },
+        "reason": { "type": "string" }
+      }
+    },
+    "validator_result": {
+      "type": "object",
+      "required": ["status", "decision", "requiredApprovals", "warnings", "modifications", "reason"],
+      "properties": {
+        "status": { "type": "string" },
+        "decision": { "type": "string" },
+        "requiredApprovals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "modifications": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "reason": { "type": "string" }
+      }
+    },
+    "assigned_roles": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Capabilities needed (e.g., docker, cuda, android-emulator)"
-    },
-    "selected_agents": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Agents selected to work on this task"
-    },
-    "selected_node": {
-      "type": "string",
-      "description": "Node where task will execute"
+      "items": {
+        "type": "object",
+        "required": ["role", "agentId"],
+        "properties": {
+          "role": { "type": "string" },
+          "agentId": { "type": "string" }
+        }
+      }
     },
     "allowed_tools": {
       "type": "array",
-      "items": { "type": "string" },
-      "description": "Tools agent is allowed to use"
-    },
-    "approval_gates": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Actions requiring approval"
-    },
-    "test_plan": {
-      "type": "array",
-      "items": { "type": "string" },
-      "description": "Tests to run (test, lint, build, etc.)"
+      "items": { "type": "string" }
     },
     "fallback_plan": {
-      "type": "string",
-      "description": "What to do if primary approach fails"
+      "type": "array",
+      "items": { "$ref": "#/properties/routing_proposal/properties/fallbackPlan/items" }
+    },
+    "dependency_status_snapshot": {
+      "type": "object",
+      "required": ["nodeStatuses", "runtimeStatuses", "harnessStatuses", "providerServiceStatuses", "agentStatuses"],
+      "properties": {
+        "nodeStatuses": { "type": "object", "additionalProperties": { "type": "string" } },
+        "runtimeStatuses": { "type": "object", "additionalProperties": { "type": "string" } },
+        "harnessStatuses": { "type": "object", "additionalProperties": { "type": "string" } },
+        "providerServiceStatuses": { "type": "object", "additionalProperties": { "type": "string" } },
+        "agentStatuses": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
     },
     "status": {
       "type": "string",
-      "enum": [
-        "created",
-        "in_progress",
-        "blocked",
-        "completed",
-        "failed",
-        "cancelled"
-      ],
-      "description": "Current task status"
+      "enum": ["created", "in_progress", "blocked", "completed", "failed", "cancelled"]
     },
     "created_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "When task was created"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When task was last updated"
+      "format": "date-time"
     }
   }
 }

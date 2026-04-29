@@ -87,14 +87,13 @@ DevLab should not become:
 
 ## Status
 
-DevLab is in planning and specification phase. Implementation starts with v0.1, which will include:
-- Node/TypeScript CLI skeleton
-- Project adapter reader
-- Task packet creation
-- Branch/worktree isolation
-- Context bundle generation
-- Manual handoff runner
-- Basic quality gates
-- Execution record writer
+DevLab now includes a working v0.3 CLI foundation:
+- project adapter loading
+- task packet and worktree creation
+- agent-centric routing with separate execution node selection
+- declared resource graph loading from `~/.devlab/config/resources.local.json`
+- doctor validation for nodes, model runtimes, provider services, harnesses, and agents
+- manual handoff execution flow with updated v0.3 execution records
+- local-execution-first quality gates and summaries
 
-See [docs/versions/v0.1/](docs/versions/v0.1/) for details.
+Use `devlab resources add`, `devlab resources list`, and `devlab doctor` to manage and validate the environment graph.

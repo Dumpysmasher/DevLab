@@ -69,8 +69,20 @@ export function buildExecutionRecord(args: {
     git_status: gitStatus,
     git_diff_stat: gitDiffStat,
     git_diff: gitDiff,
-    selected_node: "local",
-    agent_assignments: ["manual-handoff"],
+    selected_execution_node: taskPacket.selected_execution_node,
+    selected_agent: runnerResult.agent_id ?? taskPacket.selected_agent,
+    selected_model_runtime: taskPacket.selected_model_runtime,
+    selected_model: taskPacket.selected_model,
+    selected_harness: taskPacket.selected_harness,
+    selected_provider_service: taskPacket.selected_provider_service,
+    assigned_roles: taskPacket.assigned_roles,
+    routing_manager_backend: "deterministic",
+    routing_proposal: taskPacket.routing_proposal,
+    validator_result: taskPacket.validator_result,
+    dependency_status_snapshot: taskPacket.dependency_status_snapshot,
+    fallbacks_used: taskPacket.fallback_plan.filter((entry) => entry.targetType === "agent" || entry.targetType === "manualPath"),
+    degraded_mode_used: taskPacket.validator_result.status === "accepted-with-warnings",
+    approval_status: taskPacket.validator_result.requiredApprovals.length > 0 ? "required" : "not-required",
     tools_used: ["shell", "git", "filesystem", "manual-handoff"],
     files_changed: dedupe(changedFiles),
     commands_run: dedupe([...(runnerResult.commands_run ?? []), ...checks.map((check) => check.command)]),
@@ -82,7 +94,6 @@ export function buildExecutionRecord(args: {
     })),
     approvals_requested: runnerResult.approvals_requested ?? [],
     approvals_granted: [],
-    fallbacks_used: [],
     failures_encountered: [
       ...(runnerResult.errors ?? []),
       ...checks.filter((check) => check.status === "failed").flatMap(mapFailedCheckToFailures),
@@ -134,12 +145,20 @@ export function writeSummary(taskPacket: TaskPacket, session: TaskSession, execu
 Status: ${executionRecord.final_status}
 Branch: ${session.branch_name}
 Worktree: ${session.worktree_path}
+Agent: ${executionRecord.selected_agent ?? "manual-handoff"}
+Execution Node: ${executionRecord.selected_execution_node ?? "unknown"}
 Prompt: ${session.prompt_path}
 Runner Output: ${session.runner_output_path}
 
 ## Summary
 
 ${executionRecord.summary_of_changes ?? "No summary was returned."}
+
+## Routing
+
+${taskPacket.routing_summary ?? "No routing summary recorded."}
+
+Validator: ${executionRecord.validator_result?.status ?? "unknown"}
 
 ## Changed Files
 
